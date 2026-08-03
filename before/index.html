@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TechBlog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">TechBlog</div>
+  <div class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('open')">☰</div>
+  <div class="nav">
+    <div class="nav-link" onclick="location.href='#home'">Home</div>
+    <div class="nav-link" onclick="location.href='#articles'">Articles</div>
+    <div class="nav-link" onclick="location.href='#about'">About</div>
+    <div class="nav-link" onclick="location.href='#contact'">Contact</div>
+  </div>
+</div>
+
+<div class="banner">
+  New articles added every week! Don't miss out.
+</div>
+
+<div class="hero">
+  <div class="hero-title">Welcome to TechBlog</div>
+  <div class="hero-sub">Your daily dose of web development news</div>
+</div>
+
+<div class="content">
+
+  <div class="article-card">
+    <img src="thumb1.jpg">
+    <div class="card-title">Understanding CSS Grid</div>
+    <div class="card-date">July 20, 2026</div>
+    <div class="card-text">Grid layout has changed how we build web pages...</div>
+    <div class="read-more" onclick="location.href='#'">Read More</div>
+  </div>
+
+  <div class="article-card">
+    <img src="thumb2.jpg">
+    <div class="card-title">JavaScript Closures Explained</div>
+    <div class="card-date">July 15, 2026</div>
+    <div class="card-text">Closures are one of the trickiest concepts...</div>
+    <div class="read-more" onclick="location.href='#'">Read More</div>
+  </div>
+
+  <div class="article-card">
+    <img src="thumb3.jpg">
+    <div class="card-title">A Guide to Web Accessibility</div>
+    <div class="card-date">July 10, 2026</div>
+    <div class="card-text">Accessibility isn't optional, here's why...</div>
+    <div class="read-more" onclick="location.href='#'">Read More</div>
+  </div>
+
+  <div class="sidebar">
+    <div class="widget-title">Subscribe</div>
+    <div class="subscribe-form">
+      <input type="text" placeholder="Your email">
+      <div class="subscribe-btn" onclick="alert('Subscribed')">Subscribe</div>
+    </div>
+
+    <div class="widget-title">Search</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search articles">
+    </div>
+
+    <div class="widget-title">Popular Tags</div>
+    <div class="tags">
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Accessibility</span>
+      <span class="tag">React</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>© 2026 TechBlog. All rights reserved.</div>
+</div>
+
+</body>
+</html>

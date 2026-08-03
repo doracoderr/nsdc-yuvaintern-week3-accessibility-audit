@@ -1,0 +1,243 @@
+:root {
+  --text: #292929;         /* body text on white: contrast ~14.7:1 */
+  --text-dim: #595959;     /* secondary text on white: contrast ~7.0:1 */
+  --heading: #1a1a1a;
+  --link: #1a4fb4;         /* on white: contrast ~7.9:1 */
+  --link-visited: #5a2ea6;
+  --focus-ring: #1a4fb4;
+  --border: #d9d9d9;
+  --surface: #f5f5f5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+/* Visible, high-contrast focus indicator restored for every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Screen-reader-only utility: keeps content in the accessibility tree
+   without displaying it visually — used for headings that give structure
+   without being visually necessary, and form labels that are visually implied. */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--heading);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--surface);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--heading);
+}
+
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: var(--heading);
+}
+
+.nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  color: var(--link);
+  text-decoration: underline; /* don't rely on color alone to indicate a link */
+  text-underline-offset: 3px;
+}
+
+.banner {
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 24px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.hero {
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  color: var(--text-dim);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 260px;
+  gap: 20px;
+  padding: 24px;
+}
+
+.articles {
+  display: contents;
+}
+
+.article-card {
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+
+.article-card img {
+  width: 100%;
+  height: 140px;
+  background: #ddd;
+  object-fit: cover;
+}
+
+.card-title {
+  font-weight: bold;
+  font-size: 1rem;
+  margin: 8px 0 4px;
+  color: var(--heading);
+}
+
+.card-date {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin: 0 0 6px;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.read-more {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-block;
+}
+
+.widget-title {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 16px 0 8px;
+  color: var(--heading);
+}
+
+.subscribe-form label,
+.hint {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.subscribe-form input,
+.search-box input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.subscribe-btn {
+  background: var(--heading);
+  color: #ffffff; /* contrast ~16:1 */
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.subscribe-btn:hover {
+  background: #000000;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag {
+  background: var(--surface);
+  color: var(--link);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  border-radius: 3px;
+}
+
+.footer {
+  background: var(--surface);
+  color: var(--text-dim);
+  text-align: center;
+  padding: 16px;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle { display: inline-block; }
+  .nav { display: none; }
+  .nav.open { display: block; }
+  .nav ul { flex-direction: column; gap: 4px; }
+  .content { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
